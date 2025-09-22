@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Research Time Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #509e2f 0%, #3d7925 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .calculator-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .calculator-container:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            line-height: 1.4;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            font-size: 1.2em;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #509e2f;
+            box-shadow: 0 0 0 3px rgba(80, 158, 47, 0.1);
+            transform: scale(1.02);
+        }
+
+        .results {
+            background: linear-gradient(135deg, #509e2f 0%, #6cb33f 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+            color: white;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .results.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .result-item {
+            margin: 15px 0;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .result-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .result-label {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        .fun-facts {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border-left: 4px solid #509e2f;
+        }
+
+        .fun-facts h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .fun-facts p {
+            color: #5a6c7d;
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+
+        .cta-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #509e2f 0%, #6cb33f 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(80, 158, 47, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(80, 158, 47, 0.4);
+            background: linear-gradient(135deg, #6cb33f 0%, #509e2f 100%);
+        }
+
+        .cta-tagline {
+            margin-top: 10px;
+            color: #7f8c8d;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .calculating {
+            animation: pulse 1s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="icon">🔬</div>
+        <h1>Research Time Calculator</h1>
+        <p class="subtitle">Ever wonder how much time your team spends hunting down past experiments? Let's find out!</p>
+        
+        <div class="input-group">
+            <label for="teamSize">Team Size (number of researchers)</label>
+            <input type="number" id="teamSize" min="1" max="100" value="5" placeholder="Enter team size">
+        </div>
+
+        <div class="results" id="results">
+            <div class="result-item">
+                <div class="result-value" id="hoursPerWeek">0</div>
+                <div class="result-label">Hours per week spent searching</div>
+            </div>
+            <div class="result-item">
+                <div class="result-value" id="hoursPerYear">0</div>
+                <div class="result-label">Hours per year (team total)</div>
+            </div>
+            <div class="result-item">
+                <div class="result-value" id="workWeeks">0</div>
+                <div class="result-label">Full work weeks equivalent</div>
+            </div>
+            <div class="result-item">
+                <div class="result-value" id="costRange">£0</div>
+                <div class="result-label">Annual cost (£50-90/hr fully burdened rate)</div>
+            </div>
+        </div>
+
+        <div class="fun-facts">
+            <h3>💡 Did you know?</h3>
+            <p id="funFact">Studies suggest researchers spend 15-20% of their time searching for and reviewing past experiments and literature. That's roughly 6-8 hours per week per researcher!</p>
+        </div>
+
+        <div class="cta-section">
+            <a href="https://meetings.hubspot.com/mike-sutton2/research-time-calc" 
+               class="cta-button" 
+               target="_blank" 
+               rel="noopener noreferrer">
+                🔬 Rescue My Research Time
+            </a>
+            <div class="cta-tagline">Less hunting, more science.</div>
+        </div>
+    </div>
+
+    <script>
+        const teamSizeInput = document.getElementById('teamSize');
+        const results = document.getElementById('results');
+        const hoursPerWeekEl = document.getElementById('hoursPerWeek');
+        const hoursPerYearEl = document.getElementById('hoursPerYear');
+        const workWeeksEl = document.getElementById('workWeeks');
+        const costRangeEl = document.getElementById('costRange');
+        const funFactEl = document.getElementById('funFact');
+
+        const funFacts = [
+            "Studies suggest researchers spend 15-20% of their time searching for and reviewing past experiments and literature. That's roughly 6-8 hours per week per researcher!",
+            "The average scientist reads only 23% of papers they cite, spending most of their time just trying to find relevant work.",
+            "Poor documentation and search inefficiencies cost the global research community an estimated $28 billion annually in duplicated efforts.",
+            "A typical researcher spends 2.5 hours per day just looking for information they know exists somewhere.",
+            "70% of experiments are never properly documented in a searchable format, leading to constant re-discovery of the same findings.",
+            "At £50-90 per hour fully burdened cost, even a small 5-person team loses £8,750-15,750 annually just searching for past work!"
+        ];
+
+        function calculateTime() {
+            const teamSize = parseInt(teamSizeInput.value) || 1;
+            
+            // Base calculation: 7 hours per week per researcher
+            const hoursPerPersonPerWeek = 7;
+            const weeksPerYear = 50; // Accounting for holidays/vacation
+            const hoursPerWorkWeek = 40;
+            
+            const totalHoursPerWeek = teamSize * hoursPerPersonPerWeek;
+            const totalHoursPerYear = totalHoursPerWeek * weeksPerYear;
+            const equivalentWorkWeeks = Math.round(totalHoursPerYear / hoursPerWorkWeek);
+            
+            // Cost calculations (£50-90 per hour fully burdened)
+            const lowCostPerYear = totalHoursPerYear * 50;
+            const highCostPerYear = totalHoursPerYear * 90;
+            const costRange = `£${lowCostPerYear.toLocaleString()} - £${highCostPerYear.toLocaleString()}`;
+            
+            // Add some animation
+            results.classList.remove('show');
+            setTimeout(() => {
+                hoursPerWeekEl.textContent = totalHoursPerWeek;
+                hoursPerYearEl.textContent = totalHoursPerYear.toLocaleString();
+                workWeeksEl.textContent = equivalentWorkWeeks;
+                costRangeEl.textContent = costRange;
+                results.classList.add('show');
+                
+                // Random fun fact
+                const randomFact = funFacts[Math.floor(Math.random() * funFacts.length)];
+                funFactEl.textContent = randomFact;
+            }, 200);
+        }
+
+        teamSizeInput.addEventListener('input', calculateTime);
+        
+        // Initial calculation
+        calculateTime();
+        
+        // Show results immediately
+        setTimeout(() => {
+            results.classList.add('show');
+        }, 500);
+    </script>
+</body>
+</html>
