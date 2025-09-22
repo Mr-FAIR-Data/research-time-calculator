@@ -211,7 +211,7 @@
             </div>
             <div class="result-item">
                 <div class="result-value" id="costRange">£0</div>
-                <div class="result-label">Annual cost (£50-90/hr fully burdened rate)</div>
+                <div class="result-label">Annual cost of search time (17.5% of £50-90/hr rate)</div>
             </div>
         </div>
 
@@ -252,19 +252,25 @@
         function calculateTime() {
             const teamSize = parseInt(teamSizeInput.value) || 1;
             
-            // Base calculation: 7 hours per week per researcher
+            // Base calculation: 7 hours per week per researcher (about 17.5% of 40-hour week)
             const hoursPerPersonPerWeek = 7;
             const weeksPerYear = 50; // Accounting for holidays/vacation
             const hoursPerWorkWeek = 40;
+            const searchPercentage = hoursPerPersonPerWeek / hoursPerWorkWeek; // 17.5%
             
             const totalHoursPerWeek = teamSize * hoursPerPersonPerWeek;
             const totalHoursPerYear = totalHoursPerWeek * weeksPerYear;
             const equivalentWorkWeeks = Math.round(totalHoursPerYear / hoursPerWorkWeek);
             
-            // Cost calculations (£50-90 per hour fully burdened)
-            const lowCostPerYear = totalHoursPerYear * 50;
-            const highCostPerYear = totalHoursPerYear * 90;
-            const costRange = `£${lowCostPerYear.toLocaleString()} - £${highCostPerYear.toLocaleString()}`;
+            // Cost calculations (£50-90 per hour fully burdened) - only for search time percentage
+            const annualHoursPerPerson = hoursPerWorkWeek * weeksPerYear; // 2000 hours/year
+            const totalAnnualCostLow = teamSize * annualHoursPerPerson * 50; // Full annual cost at £50/hr
+            const totalAnnualCostHigh = teamSize * annualHoursPerPerson * 90; // Full annual cost at £90/hr
+            
+            // Only the search percentage of their annual cost
+            const searchCostLow = Math.round(totalAnnualCostLow * searchPercentage);
+            const searchCostHigh = Math.round(totalAnnualCostHigh * searchPercentage);
+            const costRange = `£${searchCostLow.toLocaleString()} - £${searchCostHigh.toLocaleString()}`;
             
             // Add some animation
             results.classList.remove('show');
